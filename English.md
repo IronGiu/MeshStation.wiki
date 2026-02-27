@@ -24,7 +24,7 @@ MeshStation is a Meshtastic SDR Analyzer & Desktop GUI. It passively listens to 
 
 ---
 
-## Latest Release Downloads (auto-updating)
+## Latest Release Downloads.
 
 These links always point to the **latest** stable release.
 
