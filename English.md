@@ -129,6 +129,78 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 Reconnect the device or reboot to apply the changes.
 
+------------------------------------------------------------------------
+
+## RTL-SDR Drivers Setup Windows
+
+### 1. Download Required Tools
+
+Download the latest **RTL-SDR Windows release** from:
+
+https://github.com/osmocom/rtl-sdr/releases
+
+Extract the archive to a folder such as:
+
+    C:\rtl-sdr
+
+------------------------------------------------------------------------
+
+### 2. Install the USB Driver (Zadig)
+
+Windows normally installs a **DVB-T TV driver**, which does not work for
+SDR.\
+You must replace it with the **WinUSB driver**.
+
+1.  Download **Zadig**: https://zadig.akeo.ie/
+2.  Plug in the RTL-SDR dongle
+3.  Run `zadig.exe` as Administrator
+4.  Click **Options → List All Devices**
+5.  Select your RTL-SDR device (usually **Bulk-In, Interface 0**)
+6.  Choose **WinUSB**
+7.  Click **Install Driver**
+
+Wait until the installation finishes.
+
+------------------------------------------------------------------------
+
+### 3. Test the Device
+
+Open **Command Prompt** in the folder where you extracted the tools.
+
+Example:
+
+    cd C:\rtl-sdr
+
+Run the test utility:
+
+    rtl_test.exe
+
+Successful output will show something like:
+
+    Found 1 device(s)
+
+You should also see information about the tuner and supported sample
+rates.
+
+------------------------------------------------------------------------
+
+### 4. Troubleshooting
+
+**Device not detected**
+
+-   Make sure the dongle is connected
+-   Reinstall the driver using Zadig
+-   Try selecting **Bulk-In Interface 0**
+
+**Access errors or crashes**
+
+-   Close any SDR software that might already be using the device
+-   Unplug and reconnect the dongle
+
+If the test runs continuously without errors, the RTL-SDR device is
+ready to use.
+
+------------------------------------------------------------------------
 
 ## Developer Notes (Source / Environment)
 
