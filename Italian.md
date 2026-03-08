@@ -54,6 +54,83 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
 
 ---
 
+## Installazione Driver RTL-SDR su Linux
+
+### 1. Installazione Rapida (Metodo Consigliato)
+
+Nella maggior parte delle distribuzioni Linux (Ubuntu, Debian, Linux
+Mint, Raspberry Pi OS), apri il terminale ed esegui:
+
+``` bash
+sudo apt update && sudo apt install rtl-sdr
+```
+
+Questo comando installa le utility necessarie per utilizzare la
+chiavetta RTL-SDR.
+
+------------------------------------------------------------------------
+
+### 2. Test del Dispositivo
+
+Collega la chiavetta RTL-SDR e verifica che venga riconosciuta
+correttamente:
+
+``` bash
+rtl_test
+```
+
+Possibili risultati:
+
+**Successo**
+
+    Found 1 device(s)
+
+Vengono mostrati messaggi con il tuner e il chip rilevati. Il
+dispositivo è pronto all'uso.
+
+**Errore: "Kernel driver is active"**\
+Il sistema ha caricato i driver DVB-T invece di quelli SDR. Procedi con
+il passo 3.
+
+**Errore: "Permission denied"**\
+L'utente non ha i permessi per accedere al dispositivo USB. Procedi con
+il passo 4.
+
+------------------------------------------------------------------------
+
+### 3. Blacklist dei Driver TV (Se Necessario)
+
+Alcuni sistemi caricano automaticamente i driver per ricevitori DVB-T
+impedendo l'utilizzo in modalità SDR.
+
+Crea il file:
+
+``` bash
+sudo nano /etc/modprobe.d/blacklist-rtl.conf
+```
+
+Inserisci:
+
+    blacklist dvb_usb_rtl28xxu
+
+Salva (`Ctrl+O`) ed esci (`Ctrl+X`), quindi riavvia il sistema.
+
+------------------------------------------------------------------------
+
+### 4. Regole Udev (Permessi per Utenti Non Root)
+
+Se ricevi errori di permessi, aggiungi una regola udev per consentire
+agli utenti normali di accedere al dispositivo:
+
+``` bash
+sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.com/rtlsdrblog/rtl-sdr-blog/master/rtl-sdr.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+Scollega e ricollega la chiavetta oppure riavvia il sistema per
+applicare le modifiche.
+
+
 ## Note per sviluppatori (Sorgente / Ambiente)
 
 ### Clonare la repo
