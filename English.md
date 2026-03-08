@@ -54,7 +54,7 @@ These links always point to the **latest** stable release.
 
 ---
 
-## RTL-SDR Drivers Setup
+## RTL-SDR Drivers Setup Linux
 
 ### 1. Quick Installation (Recommended Method)
 
