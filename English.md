@@ -137,7 +137,7 @@ Reconnect the device or reboot to apply the changes.
 
 Download the latest **RTL-SDR Windows release** from:
 
-https://github.com/osmocom/rtl-sdr/releases
+https://ftp.osmocom.org/binaries/windows/rtl-sdr/rtl-sdr-64bit-20260308.zip
 
 Extract the archive to a folder such as:
 
