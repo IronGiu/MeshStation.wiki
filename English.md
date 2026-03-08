@@ -54,6 +54,82 @@ These links always point to the **latest** stable release.
 
 ---
 
+## RTL-SDR Drivers Setup
+
+### 1. Quick Installation (Recommended Method)
+
+On most Linux distributions (Ubuntu, Debian, Linux Mint, Raspberry Pi
+OS), open a terminal and run:
+
+``` bash
+sudo apt update && sudo apt install rtl-sdr
+```
+
+This installs the RTL-SDR utilities required to interact with the
+device.
+
+------------------------------------------------------------------------
+
+### 2. Device Test
+
+Plug in the RTL-SDR dongle and verify that the system detects it
+correctly:
+
+``` bash
+rtl_test
+```
+
+Possible results:
+
+**Success**
+
+    Found 1 device(s)
+
+Messages showing the detected tuner and chip appear. The device is ready
+to use.
+
+**Error: "Kernel driver is active"**\
+The system loaded DVB-TV drivers instead of SDR drivers. Continue with
+step 3.
+
+**Error: "Permission denied"**\
+Your user does not have permission to access the USB device. Continue
+with step 4.
+
+------------------------------------------------------------------------
+
+### 3. Blacklist DVB-TV Drivers (If Needed)
+
+Some systems automatically load drivers for digital TV receivers which
+prevents SDR access.
+
+Create the blacklist file:
+
+``` bash
+sudo nano /etc/modprobe.d/blacklist-rtl.conf
+```
+
+Add:
+
+    blacklist dvb_usb_rtl28xxu
+
+Save (`Ctrl+O`) and exit (`Ctrl+X`), then reboot the system.
+
+------------------------------------------------------------------------
+
+### 4. Udev Rules (Non-Root Permissions)
+
+If you encounter permission errors, add udev rules so normal users can
+access the device:
+
+``` bash
+sudo wget -O /etc/udev/rules.d/20-rtlsdr.rules https://raw.githubusercontent.com/rtlsdrblog/rtl-sdr-blog/master/rtl-sdr.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+Reconnect the device or reboot to apply the changes.
+
+
 ## Developer Notes (Source / Environment)
 
 ### Clone the repository
