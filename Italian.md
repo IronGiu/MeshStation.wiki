@@ -130,6 +130,80 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 Scollega e ricollega la chiavetta oppure riavvia il sistema per
 applicare le modifiche.
 
+------------------------------------------------------------------------
+
+## Installazione Driver RTL-SDR Windows
+
+### 1. Scaricare gli Strumenti Necessari
+
+Scarica l'ultima **release RTL-SDR per Windows** da:
+
+https://ftp.osmocom.org/binaries/windows/rtl-sdr/rtl-sdr-64bit-20260308.zip
+
+Estrai l'archivio in una cartella, ad esempio:
+
+    C:\rtl-sdr
+
+------------------------------------------------------------------------
+
+### 2. Installare il Driver USB (Zadig)
+
+Windows installa automaticamente un **driver DVB-T per TV digitale**,
+che non funziona per l'uso SDR.\
+Devi sostituirlo con il **driver WinUSB**.
+
+1.  Scarica **Zadig**: https://zadig.akeo.ie/
+2.  Collega la chiavetta RTL-SDR
+3.  Avvia `zadig.exe` come amministratore
+4.  Vai su **Options → List All Devices**
+5.  Seleziona il dispositivo RTL-SDR (di solito **Bulk-In, Interface
+    0**)
+6.  Scegli **WinUSB**
+7.  Clicca **Install Driver**
+
+Attendi il completamento dell'installazione.
+
+------------------------------------------------------------------------
+
+### 3. Test del Dispositivo
+
+Apri il **Prompt dei comandi** nella cartella dove hai estratto gli
+strumenti.
+
+Esempio:
+
+    cd C:\rtl-sdr
+
+Esegui il programma di test:
+
+    rtl_test.exe
+
+Se tutto funziona correttamente vedrai un output simile a:
+
+    Found 1 device(s)
+
+Verranno mostrate anche informazioni sul tuner e sulle frequenze
+supportate.
+
+------------------------------------------------------------------------
+
+### 4. Risoluzione dei Problemi
+
+**Dispositivo non rilevato**
+
+-   Verifica che la chiavetta sia collegata
+-   Reinstalla il driver usando Zadig
+-   Assicurati di selezionare **Bulk-In Interface 0**
+
+**Errori o crash**
+
+-   Chiudi eventuali software SDR già aperti
+-   Scollega e ricollega la chiavetta
+
+Se `rtl_test.exe` funziona senza errori, il dispositivo RTL-SDR è pronto
+per l'uso.
+
+------------------------------------------------------------------------
 
 ## Note per sviluppatori (Sorgente / Ambiente)
 
