@@ -30,19 +30,19 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
 
 ### Linux
 - **ARM64 (aarch64)**  
-  https://github.com/IronGiu/MeshStation/releases/latest/download/MeshStation_1.0.0_linux_aarch64.tar.gz
+  [Download per Linux aarch64](https://meshstationapi.irongiu.com/download?os=linux-arm64)
 - **x86_64**  
-  https://github.com/IronGiu/MeshStation/releases/latest/download/MeshStation_1.0.0_linux_x86_64.tar.gz
+  [Download per Linux x86_64](https://meshstationapi.irongiu.com/download?os=linux-64)
 
 ### macOS
 - **Apple Silicon (arm64)**  
-  https://github.com/IronGiu/MeshStation/releases/latest/download/MeshStation_1.0.0_macos_arm64.tar.gz
+  [Download per macOS ARM](https://meshstationapi.irongiu.com/download?os=macos-arm)
 - **Intel (x86_64)**  
-  https://github.com/IronGiu/MeshStation/releases/latest/download/MeshStation_1.0.0_macos_x86_64.tar.gz
+  [Download per macOS x86_64](https://meshstationapi.irongiu.com/download?os=macos-64)
 
 ### Windows
 - **x86_64**  
-  https://github.com/IronGiu/MeshStation/releases/latest/download/MeshStation_1.0.0_win_x86_64.zip
+  [Download per Windows x86_64](https://meshstationapi.irongiu.com/download?os=win-64)
 
 ---
 
