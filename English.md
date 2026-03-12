@@ -214,16 +214,16 @@ cd MeshStation
 
 ### Python virtual environment setup (required)
 
-**Python 3.10 is required.** Running MeshStation from source is only supported via venv + pip. No support is provided for other environment setups (conda, system-wide installs, etc.) — see the support note below if you want premium support.
+**Python 3.10 is required.** Running MeshStation from source is only supported via venv + pip. No support is provided for other environment setups (conda, system-wide installs, etc.), see the support note below if you want premium support.
 
-**Option A — Standard venv:**
+**Option A - Standard venv:**
 ```bash
 python3.10 -m venv venv
 source venv/bin/activate        # Linux / macOS
 venv\Scripts\activate           # Windows
 ```
 
-**Option B — virtualenv:**
+**Option B - virtualenv:**
 ```bash
 pip install virtualenv
 virtualenv -p python3.10 venv
