@@ -247,7 +247,7 @@ bash engine/os/linux_x86_64/auto-engine-builder.sh
 
 **Windows:**
 ```bat
-engine\os\windows_x86_64\auto-engine-builder.bat
+engine\os\win_x86_64\auto-engine-builder.bat
 ```
 
 The script will automatically generate and optimize the GNU Radio runtime for your system. Run it only once, or again if you change OS/environment.
@@ -265,8 +265,8 @@ On first launch, any missing libraries will be detected and you will be prompted
 >
 > Support is available for bug reports, issues, and suggestions related to the public source code via [GitHub Issues](https://github.com/IronGiu/MeshStation/issues).
 >
-> Support for compilation, packaging, or custom build pipelines (for any OS) is **not provided** — the release build script is private and building distributable packages is too complex, time-consuming and platform-specific to support broadly. Pre-built releases for all supported platforms are available on the [Releases page](https://github.com/IronGiu/MeshStation/releases/latest).
+> Support for compilation, packaging, or custom build pipelines (for any OS) is **not provided** (for free), the release build script is private and building distributable packages is too complex, time-consuming and platform-specific to support broadly. Pre-built releases for all supported platforms are available on the [Releases page](https://github.com/IronGiu/MeshStation/releases/latest).
 >
-> For premium assistance (custom builds, compilation, advanced setup) — available from the **Platinum tier and above**: [ko-fi.com/irongiu/tiers](https://ko-fi.com/irongiu/tiers)
+> For premium support/assistance (custom builds, compilation, advanced setup), available from the **Platinum tier and above**: [ko-fi.com/irongiu/tiers](https://ko-fi.com/irongiu/tiers)
 
 ---
