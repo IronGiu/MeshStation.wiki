@@ -207,22 +207,70 @@ per l'uso.
 
 ## Note per sviluppatori (Sorgente / Ambiente)
 
-### Clonare la repo
+Qui viene spiegato come usare MeshStation direttamente dal sorgente (non necessario per l'utente che vuole solo usare l'app, ci sono le release)
+
+### Clonare la repository
 ```bash
 git clone https://github.com/IronGiu/MeshStation.git
 cd MeshStation
 ```
 
-### Compilazione
-La compilazione **non è necessaria** per l’uso normale.
+### Setup del virtual environment Python (obbligatorio)
 
-Lo script di build per le release (`build.py`) è **privato** e viene usato solo per generare i binari portabili ufficiali.
+**È richiesto Python 3.10.** L'esecuzione da sorgente è supportata **solo tramite venv + pip**. Non viene fornito supporto (gratuito) per altri metodi (conda, installazioni di sistema, ecc.), vedi la nota sul supporto qui sotto per l'assistenza premium.
 
-### Engine / runtime (GNU Radio)
-Se vuoi ricreare l’ambiente runtime in locale (sviluppo, ricerca, packaging), consulta le istruzioni specifiche per OS dentro la repo:
+**Opzione A - venv standard:**
+```bash
+python3.10 -m venv venv
+source venv/bin/activate        # Linux / macOS
+venv\Scripts\activate           # Windows
+```
 
-- `engine/` (how-to Linux / macOS / Windows)
+**Opzione B - virtualenv:**
+```bash
+pip install virtualenv
+virtualenv -p python3.10 venv
+source venv/bin/activate        # Linux / macOS
+venv\Scripts\activate           # Windows
+```
 
-> Nota: in ogni cartella dell'os specifico è contenuto uno script che auto genera e ottimizza l'ambiente runtime gnuradio, non è stato caricato già pronto per via della grandezza e della quantità di file che contiene.
+### Installare le dipendenze
+```bash
+pip install -r requirements.txt
+```
+
+### Generare il runtime dell'engine (GNU Radio)
+
+Il runtime dell'engine SDR deve essere generato prima del primo avvio. Naviga nella cartella corrispondente al tuo OS e architettura dentro `engine/os/` ed esegui lo script di build:
+
+**Linux (esempio per x86_64):**
+```bash
+bash engine/os/linux_x86_64/auto-engine-builder.sh
+```
+
+**Windows:**
+```bat
+engine\os\win_x86_64\auto-engine-builder.bat
+```
+
+Lo script genererà e ottimizzerà automaticamente il runtime GNU Radio per il tuo sistema. Va eseguito una sola volta, o di nuovo se cambi OS/ambiente.
+
+### Avviare MeshStation
+```bash
+python MeshStation.py
+```
+
+Al primo avvio, eventuali librerie mancanti verranno rilevate e verrà chiesto di installarle.
+
+---
+
+> **⚠️ Politica di supporto**
+>
+> Il supporto è disponibile per segnalazioni di bug, problemi e suggerimenti sul codice pubblico tramite [GitHub Issues](https://github.com/IronGiu/MeshStation/issues).
+>
+> Il supporto per compilazione, packaging o pipeline di build personalizzate (per qualsiasi OS) **non è fornito** (gratis), lo script di build per le release è privato e compilare pacchetti distribuibili è troppo complesso, affamato di tempo e dipendente dal sistema per essere supportato in modo generico. Release pre-compilate per tutte le piattaforme supportate sono disponibili nella [pagina Releases](https://github.com/IronGiu/MeshStation/releases/latest).
+>
+> Per assistenza premium (build personalizzate, compilazione, setup avanzato), disponibile dal **tier Platinum in su**: [ko-fi.com/irongiu/tiers](https://ko-fi.com/irongiu/tiers)
+
 
 ---
