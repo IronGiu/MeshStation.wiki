@@ -54,6 +54,41 @@ These links always point to the **latest** stable release.
 
 ---
 
+## System Requirements
+
+### Windows
+
+- **Minimum version:** Windows 10 version 1809 (build 17763, released October 2018) or later
+- Microsoft Edge WebView2 runtime is required to display the application interface. It is pre-installed on most up-to-date Windows 10/11 systems, if missing, download it from [Microsoft's website](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
+- No additional software required.
+
+### Linux
+
+- Any modern 64-bit distribution (x86_64 or ARM64)
+- No specific version requirement, if your system can run a modern Python 3.10+ application, it will work.
+- RTL-SDR drivers may be required depending on your use case (see the RTL-SDR setup section below).
+
+### macOS
+
+- **Minimum version:** macOS 10.15 Catalina
+- **Google Chrome is required**, MeshStation uses Chrome as its display engine on macOS. Download it from [google.com/chrome](https://www.google.com/chrome) if not already installed.
+- Since MeshStation is not signed with an Apple Developer certificate, macOS Gatekeeper will block it on first launch. To allow it:
+
+  **Option A - via Terminal (recommended):**
+  ```bash
+  xattr -cr /path/to/MeshStation_vX.X.X.app
+  ```
+  Replace the path and ifle with the actual location of the app, then launch normally.
+
+  **Option B - via System Settings:**
+  - Try to open the app, macOS will show a warning and block it.
+  - Open **System Settings → Privacy & Security**.
+  - Scroll down to the Security section, you will see a message about MeshStation being blocked.
+  - Click **"Open Anyway"**.
+  - Confirm in the dialog that appears.
+
+---
+
 ## RTL-SDR Drivers Setup Linux
 
 ### 1. Quick Installation (Recommended Method)
