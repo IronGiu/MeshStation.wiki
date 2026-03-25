@@ -54,6 +54,41 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
 
 ---
 
+## Requisiti di sistema
+
+### Windows
+
+- **Versione minima:** Windows 10 versione 1809 (build 17763, ottobre 2018) o successiva
+- È richiesto il runtime Microsoft Edge WebView2 per visualizzare l'interfaccia dell'applicazione. È pre-installato sulla maggior parte dei sistemi Windows 10/11 aggiornati, se mancante, scaricarlo dal [sito Microsoft](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
+- Nessun altro software necessario.
+
+### Linux
+
+- Qualsiasi distribuzione moderna a 64-bit (x86_64 o ARM64)
+- Nessun requisito specifico di versione, se il sistema è in grado di eseguire un'applicazione Python 3.10+, funzionerà.
+- I driver RTL-SDR potrebbero essere necessari a seconda dell'utilizzo (vedi la sezione dedicata più in basso).
+
+### macOS
+
+- **Versione minima:** macOS 10.15 Catalina
+- **È richiesto Google Chrome**, MeshStation utilizza Chrome come motore di visualizzazione su macOS. Scaricarlo da [google.com/chrome](https://www.google.com/chrome) se non è già installato.
+- Poiché MeshStation non è firmata con un certificato Apple Developer, macOS Gatekeeper la bloccherà al primo avvio. Per sbloccarla:
+
+  **Opzione A - tramite Terminale (consigliata):**
+  ```bash
+  xattr -cr /percorso/di/MeshStation_vX.X.X.app
+  ```
+  Sostituire il percorso e il file con la posizione effettiva dell'app, poi avviarla normalmente.
+
+  **Opzione B - tramite Impostazioni di Sistema:**
+  - Provare ad aprire l'app, macOS mostrerà un avviso e la bloccherà.
+  - Aprire **Impostazioni di Sistema → Privacy e Sicurezza**.
+  - Scorrere fino alla sezione Sicurezza, comparirà un messaggio relativo a MeshStation bloccata.
+  - Cliccare su **"Apri comunque"**.
+  - Confermare nella finestra di dialogo che appare.
+
+---
+
 ## Installazione Driver RTL-SDR Linux
 
 ### 1. Installazione Rapida (Metodo Consigliato)
