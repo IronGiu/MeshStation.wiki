@@ -80,6 +80,12 @@ These links always point to the **latest** stable release.
   ```
   Replace the path and ifle with the actual location of the app, then launch normally.
 
+  Even better if done on the entire folder so as not to have to allow dozens of files when starting the engine.
+
+  ```bash
+  xattr -cr /path/to/MeshStation_vX.X.X/
+  ```
+
   **Option B - via System Settings:**
   - Try to open the app, macOS will show a warning and block it.
   - Open **System Settings → Privacy & Security**.
