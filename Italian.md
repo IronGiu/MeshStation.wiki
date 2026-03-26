@@ -80,6 +80,12 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
   ```
   Sostituire il percorso e il file con la posizione effettiva dell'app, poi avviarla normalmente.
 
+  Meglio ancora se fatto sull'intera cartella così da non dover permettere decine di file quando si avvia l'engine.
+
+  ```bash
+  xattr -cr /path/to/MeshStation_vX.X.X/
+  ```
+
   **Opzione B - tramite Impostazioni di Sistema:**
   - Provare ad aprire l'app, macOS mostrerà un avviso e la bloccherà.
   - Aprire **Impostazioni di Sistema → Privacy e Sicurezza**.
