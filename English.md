@@ -66,6 +66,21 @@ These links always point to the **latest** stable release.
 
 - Any modern 64-bit distribution (x86_64 or ARM64)
 - No specific version requirement, if your system can run a modern Python 3.10+ application, it will work.
+- The following system libraries are required. MeshStation will detect if they are missing and prompt you to install them automatically, but you can also install them manually beforehand:
+
+  **Debian / Ubuntu / Mint:**
+  ```bash
+  sudo apt-get install libxcb-cursor0 libminizip1
+  ```
+  **Fedora / RHEL:**
+  ```bash
+  sudo dnf install xcb-util-cursor minizip
+  ```
+  **Arch Linux:**
+  ```bash
+  sudo pacman -S xcb-util-cursor minizip
+  ```
+
 - RTL-SDR drivers may be required depending on your use case (see the RTL-SDR setup section below).
 
 ### macOS
