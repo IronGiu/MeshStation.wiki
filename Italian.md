@@ -81,6 +81,30 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
   sudo pacman -S xcb-util-cursor minizip
   ```
 
+- **Supporto AppImage (FUSE):** 
+
+  Poiché la versione Linux è fornita come AppImage, il sistema deve avere FUSE 2 installato per avviarla. Se l'applicazione non parte, installalo con:
+
+  **Debian / Ubuntu / Mint:**
+  ```bash
+  sudo apt-get install libfuse2
+  ```
+  **Fedora:**
+  ```bash
+  sudo dnf install fuse-libs
+  ```
+  **Arch Linux:**
+  ```bash
+  sudo pacman -S fuse2
+  ```
+
+- **Avvio senza FUSE (Estrazione):**
+  Se non puoi o non vuoi installare FUSE sul tuo sistema, puoi comunque eseguire MeshStation estraendo il contenuto dell'AppImage:
+  - Apri un terminale nella cartella dell'AppImage.
+  - Esegui: `./MeshStation_vX-X-X.AppImage --appimage-extract`
+  - Entra nella cartella creata: `cd squashfs-root`
+  - Avvia l'app: `./AppRun`
+
 - I driver RTL-SDR potrebbero essere necessari a seconda dell'utilizzo (vedi la sezione dedicata più in basso).
 
 ### macOS
@@ -128,7 +152,7 @@ chiavetta RTL-SDR.
 
 ### 2. Test del Dispositivo
 
-Collega la chiavetta RTL-SDR e verifica che venga riconosciuta
+Collega la chiavetta RTL-SDR (staccala e riattaccala se era già attaccata) e verifica che venga riconosciuta
 correttamente:
 
 ``` bash
