@@ -109,7 +109,7 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
 
 ### macOS
 
-- **Versione minima:** macOS 10.15 Catalina
+- **Versione minima:** macOS 10.15 Catalina (per x86_64) e macOS 11.0 Big Sur (per ARM64)
 - **È richiesto Google Chrome**, MeshStation utilizza Chrome come motore di visualizzazione su macOS. Scaricarlo da [google.com/chrome](https://www.google.com/chrome) se non è già installato.
 - Poiché MeshStation non è firmata con un certificato Apple Developer, macOS Gatekeeper la bloccherà al primo avvio. Per sbloccarla:
 
@@ -141,8 +141,17 @@ Questi link puntano sempre all’**ultima** release stabile disponibile.
 Nella maggior parte delle distribuzioni Linux (Ubuntu, Debian, Linux
 Mint, Raspberry Pi OS), apri il terminale ed esegui:
 
-``` bash
-sudo apt update && sudo apt install rtl-sdr
+**Debian / Ubuntu / Mint:**
+```bash
+sudo apt-get install rtl-sdr
+```
+**Fedora:**
+```bash
+sudo dnf install rtl-sdr
+```
+**Arch Linux:**
+```bash
+sudo pacman -S rtl-sdr
 ```
 
 Questo comando installa le utility necessarie per utilizzare la
